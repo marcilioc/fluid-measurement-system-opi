@@ -9,20 +9,18 @@ MQTT_CLIENT_ID = "smfm_opi"
 MQTT_KEEPALIVE_INTERVAL = 60 # Seconds
 
 # MQTT Scales Topics Prefixes
-SCALE_O1_PREFIX = "smfm/s01/"
-SCALE_O2_PREFIX = "smfm/s02/"
+SCALE_PREFIX = "smfm/"
 
 # MQTT Topics for Data Publication (ESP32 -> Python)
-TOPIC_WEIGHT_01 = SCALE_O1_PREFIX + "measurement/weight"
-TOPIC_WEIGHT_02 = SCALE_O2_PREFIX + "measurement/weight"
-TOPIC_STATUS_01 = SCALE_O1_PREFIX + "operation/status"
-TOPIC_STATUS_02 = SCALE_O2_PREFIX + "operation/status"
+TOPIC_WEIGHT_01 = SCALE_PREFIX + "measurement/s1/weight"
+TOPIC_WEIGHT_02 = SCALE_PREFIX + "measurement/s2/weight"
+TOPIC_STATUS = SCALE_PREFIX + "state"
 TOPIC_LOG = "smfm/log"
 
 # MQTT Topics for Command Subscription (Python -> ESP32)
-START_COMMAND = "smfm/operation/start"
-COMMAND_TOPIC_01_PREFIX = SCALE_O1_PREFIX + "operation/"
-COMMAND_TOPIC_02_PREFIX = SCALE_O2_PREFIX + "operation/"
+START_COMMAND = "smfm/commands/start"
+COMMAND_TOPIC_01_PREFIX = SCALE_PREFIX + "commands"
+COMMAND_TOPIC_02_PREFIX = SCALE_PREFIX + "commands"
 
 # Plotting Configuration
 MAX_PLOT_POINTS = 300 # Maximum number of points to display on the graph
